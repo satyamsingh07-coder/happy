@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Love Story ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #230018, #650039, #b83264);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* PASSWORD SCREEN */
+
+        #lockScreen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #180015, #790044);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .lockBox {
+            width: 90%;
+            max-width: 400px;
+            padding: 40px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            box-shadow: 0 0 35px #ff4d94;
+            backdrop-filter: blur(15px);
+        }
+
+        .lockBox h1 {
+            font-size: 35px;
+            color: #ffb6d2;
+            margin-bottom: 15px;
+        }
+
+        .lockBox p {
+            margin-bottom: 20px;
+            color: #ffe0ec;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 20px;
+            letter-spacing: 8px;
+        }
+
+        button {
+            padding: 13px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #ff4d94;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff0066;
+            transform: scale(1.08);
+        }
+
+        #error {
+            color: #ffb6b6;
+            margin-top: 15px;
+        }
+
+        /* MAIN WEBSITE */
+
+        #mainContent {
+            display: none;
+            animation: fadeIn 2s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        header {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            font-size: clamp(35px, 7vw, 65px);
+            color: #ffb6d2;
+            text-shadow: 0 0 20px #ff4d94;
+        }
+
+        header h2 {
+            margin-top: 20px;
+            font-size: 25px;
+        }
+
+        header p {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #ffd6e5;
+            line-height: 1.8;
+        }
+
+        .heart {
+            font-size: 75px;
+            animation: heartbeat 1.3s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.25);
+            }
+        }
+
+        /* SECTIONS */
+
+        section {
+            max-width: 1000px;
+            margin: auto;
+            padding: 65px 20px;
+        }
+
+        .sectionTitle {
+            text-align: center;
+            font-size: 36px;
+            color: #ffb6d2;
+            margin-bottom: 40px;
+        }
+
+        /* TIMELINE */
+
+        .timeline {
+            border-left: 3px solid #ff6da8;
+            padding-left: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.10);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            background: rgba(255, 255, 255, 0.17);
+        }
+
+        .card h3 {
+            color: #ffb6d2;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            line-height: 1.8;
+            font-size: 16px;
+            color: #ffe6ef;
+        }
+
+        /* BIRTHDAY MESSAGE */
+
+        .birthday {
+            background: linear-gradient(135deg, #8e174d, #ed4b83);
+            padding: 35px;
+            border-radius: 25px;
+            line-height: 2;
+            box-shadow: 0 0 30px rgba(255, 100, 160, 0.4);
+        }
+
+        .birthday h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        /* LOVE LETTER */
+
+        .letter {
+            background: #fff0f5;
+            color: #7c1744;
+            padding: 35px;
+            border-radius: 20px;
+            line-height: 2;
+            font-size: 17px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .letter h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* HEARTFELT APOLOGY DESIGN */
+        .apology {
+            margin-top: 30px;
+            padding: 35px 24px;
+            text-align: center;
+            border-radius: 24px;
+            color: #fff4f8;
+            background: linear-gradient(135deg, #4b002d, #a51f5c, #e85b91);
+            border: 1px solid rgba(255, 220, 235, 0.55);
+            box-shadow: 0 0 28px rgba(255, 105, 170, 0.35);
+            overflow: hidden;
+        }
+
+        .apology h3 {
+            color: #ffe0ec;
+            font-size: clamp(24px, 5vw, 34px);
+            margin-bottom: 18px;
+        }
+
+        .sorryWords {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 22px 0;
+        }
+
+        .sorryWords span {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 16px;
+            color: #7c1744;
+            background: #fff0f5;
+            font-size: clamp(28px, 6vw, 48px);
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 0 rgba(255, 160, 195, 0.35);
+            box-shadow: 0 6px 18px rgba(35, 0, 24, 0.25);
+            animation: sorryGlow 2s ease-in-out infinite alternate;
+        }
+
+        .sorryWords span:nth-child(2) {
+            animation-delay: 0.35s;
+        }
+
+        .sorryWords span:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+
+        @keyframes sorryGlow {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-5px);
+            }
+        }
+
+        .apology p {
+            line-height: 1.9;
+            font-size: 17px;
+            color: #fff0f5;
+        }
+
+        .apology .signature {
+            margin-top: 18px;
+            color: #ffe0ec;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            line-height: 2;
+        }
+
+        footer h2 {
+            color: #ffb6d2;
+            font-size: 30px;
+        }
+
+        /* FLOATING HEARTS */
+
+        .floatingHeart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 22px;
+            animation: floatUp 7s linear infinite;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PASSWORD SCREEN -->
+
+    <div id="lockScreen">
+
+        <div class="lockBox">
+
+            <div class="heart">❤️</div>
+
+            <h1>Our Little World</h1>
+
+            <p>
+                This is a special place for two beautiful souls.
+                <br>
+                Only someone who knows our secret can enter. 🥰
+            </p>
+
+            <input type="password" id="password" placeholder="****" maxlength="4">
+
+            <br>
+
+            <button onclick="unlock()">Unlock My Heart ❤️</button>
+
+            <p id="error"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN WEBSITE -->
+
+    <div id="mainContent">
+
+        <header>
+
+            <div class="heart">❤️</div>
+
+            <h1>Khushi & Satyam</h1>
+
+            <h2>Two Souls, One Beautiful Story 🫂</h2>
+
+            <p>
+                From a rainy first date to countless beautiful memories...
+                <br>
+                This is not just a website.
+                <br>
+                This is our little world. 💖
+            </p>
+
+            <p>
+                September 2026 – Forever ♾️
+            </p>
+
+        </header>
+
+
+        <!-- LOVE STORY -->
+
+        <section>
+
+            <h2 class="sectionTitle">📖 Our Beautiful Memories</h2>
+
+            <div class="timeline">
+
+
+                <div class="card">
+
+                    <h3>🌧️ 12 September 2026 – Our First Date</h3>
+
+                    <p>
+                        The day when I met a beautiful soul named Khushi Yadav.
+                        The weather was heavily rainy, but honestly,
+                        meeting you made that day even more beautiful.
+
+                        <br><br>
+
+                        I didn't know that one meeting could become such
+                        a special chapter of my life.
+
+                        <br><br>
+
+                        My first date with my favourite person. ❤️
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>💬 21 September 2026 – Beautiful Conversations</h3>
+
+                    <p>
+                        A special day when we talked so much.
+                        Every conversation made me feel closer to you.
+
+                        Your words, your attention and your presence
+                        started becoming an important part of my day.
+
+                        <br><br>
+
+                        Sometimes, a simple conversation can make
+                        someone's entire day beautiful. 🥰
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>😭 22–23 September 2026 – Difficult Nights</h3>
+
+                    <p>
+                        Those were not easy nights for us.
+                        We almost reached a breakup situation.
+
+                        There were emotions, misunderstandings
+                        and tears.
+
+                        <br><br>
+
+                        But every relationship has difficult chapters.
+                        I wish we always choose understanding,
+                        patience and love over giving up.
+
+                        ❤️
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>🥰 5 October 2026 – Our Second Date</h3>
+
+                    <p>
+                        Another beautiful day with my favourite girl.
+
+                        Meeting you again, spending private moments
+                        together and creating memories that belong
+                        only to us.
+
+                        <br><br>
+
+                        Every moment with you became another
+                        beautiful memory in my heart. 💋
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>❤️ 27 October 2026 – Our Third Date</h3>
+
+                    <p>
+                        Another meeting, another beautiful memory.
+
+                        Spending time with you and enjoying
+                        our special moments together.
+
+                        <br><br>
+
+                        I wish every month brings us more reasons
+                        to smile together.
+
+                        You are special to me, Khushi. 🫂
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>🥺 2–4 December 2026 – Three Difficult Days</h3>
+
+                    <p>
+                        We didn't talk for these three days.
+
+                        Honestly, I was sad.
+                        I missed our conversations,
+                        your messages and your presence.
+
+                        <br><br>
+
+                        Those days made me realise how much
+                        your presence means to me.
+
+                        Sometimes silence makes us understand
+                        the value of someone's voice. ❤️
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>🎂 Her Birthday Wish – A Memory Forever</h3>
+
+                    <p>
+                        Your beautiful birthday wish made my heart
+                        feel so special.
+
+                        Every word you wrote gave me happiness.
+
+                        <br><br>
+
+                        I don't know how to explain that feeling,
+                        but reading your message was one of
+                        the sweetest gifts I received.
+
+                        Thank you for making my birthday beautiful. 🫂🥰
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>🫂 18 December 2026 – some time Together</h3>
+
+                    <p>
+                        A beautiful day when I met my love again.
+
+                        Spending the sometimes together,
+                        enjoying every moment, sharing smiles
+                        and creating more memories.
+
+                        <br><br>
+
+                        I wish I could pause time whenever
+                        I am with you.
+
+                        Because some days are not just days;
+                        they become memories we want to live again.
+
+                        ❤️♾️
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BIRTHDAY WISH -->
+
+        <section>
+
+            <div class="birthday">
+
+                <h2>🎂 Her Beautiful Birthday Wish ❤️</h2>
+
+                <p>
+
+                    Happy Birthday My love of life ❤️
+
+                    <br><br>
+
+                    Every moment spent with you is a beautiful
+                    chapter of my life. 📖✨
+
+                    <br>
+
+                    Thank you for coming into my life and
+                    making it perfect in every way.
+
+                    <br>
+
+                    You are more than enough for me.
+                    You make me feel complete every time.
+
+                    <br>
+
+                    When I look at you, I wonder how someone
+                    can be so perfect in every way.
+
+                    <br>
+
+                    You are the most special person in my life's journey.
+                    I truly can't imagine a single day without you. 💖
+
+                    <br>
+
+                    I want to spend my whole life with you.
+                    Today, tomorrow and forever. 🤌
+
+                    <br><br>
+
+                    Happy Birthday, my handsome man.
+                    I love you so much and I miss you so much. 🫂😘💋
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPECIAL LOVE LETTER -->
+
+        <section>
+
+            <h2 class="sectionTitle">💌 A Letter From Satyam</h2>
+
+            <div class="letter">
+
+                <h2>My Dearest Khushi ❤️</h2>
+
+                <p>
+
+                    Dear Khushi,
+
+                    <br><br>
+
+                    I don't know where to begin because there are
+                    so many things I want to tell you.
+
+                    <br><br>
+
+                    You came into my life and slowly became
+                    someone I never want to lose.
+
+                    <br>
+
+                    From our first meeting in the heavy rain
+                    to our beautiful dates, late-night conversations
+                    and even our difficult days, every memory
+                    has a special place in my heart.
+
+                    <br><br>
+
+                    I know we are not perfect.
+                    Sometimes we misunderstand each other,
+                    sometimes we get upset and sometimes
+                    things don't go as planned.
+
+                    <br>
+
+                    But I don't want a perfect relationship.
+                    I want a real relationship where we understand
+                    each other, respect each other and never stop
+                    choosing each other.
+
+                    <br><br>
+
+                    I want to be the person who makes you smile
+                    when you are sad, supports you when life gets
+                    difficult and celebrates every little achievement
+                    with you.
+
+                    <br><br>
+
+                    Khushi, always remember that you are precious
+                    to me.
+
+                    <br>
+
+                    Thank you for every smile, every conversation,
+                    every hug and every beautiful memory.
+
+                    <br><br>
+
+                    I don't know what the future holds,
+                    but I genuinely hope it holds many more
+                    beautiful moments for us.
+
+                    <br><br>
+
+                    I LOVE YOU, KHUSHI YADAV. ❤️
+
+                    <br><br>
+
+                    Forever yours,
+
+                    <br>
+
+                    <strong>Satyam Singh</strong> 🫂💖
+
+                </p>
+
+            </div>
+
+            <div class="apology">
+                <h3>🥀 From the Bottom of My Heart ❤️</h3>
+
+                <p>
+                    Some nights, I smiled in front of everyone but quietly missed you inside.
+                    I never wanted us to become strangers; I only wished we could understand
+                    each other a little better. Even on the days we don't talk, a part of me
+                    still hopes you're doing okay. 🥀❤️
+                    <br><br>
+                    Sometimes, silence hurts more than arguments, and missing someone
+                    becomes the hardest part of the day.
+                </p>
+
+                <div class="sorryWords" aria-label="Sorry, three times">
+                    <span>SORRY</span>
+                    <span>SORRY</span>
+                    <span>SORRY</span>
+                </div>
+
+                <p>
+                    I am truly sorry for everything, Khushi. I am sorry for the moments
+                    I hurt you, for the things I could have said more gently, and for the
+                    times I failed to understand what you were feeling.
+                    <br><br>
+                    I cannot change yesterday, but I can learn from it. You deserve
+                    patience, honesty, respect, and a heart that always tries to understand.
+                    I hope my actions can speak louder than these words.
+                </p>
+
+                <p class="signature">
+                    — Satyam, with care for Khushi ❤️
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- FINAL MESSAGE -->
+
+        <footer>
+
+            <h2>Khushi ❤️ Satyam</h2>
+
+            <br>
+
+            <p>
+                You are my favourite notification,
+                my happiest thought and my sweetest memory.
+            </p>
+
+            <br>
+
+            <h2>Will You Stay With Me ?</h2>
+
+            <p>
+                No matter how many pages life writes,
+                I hope we keep writing our story together.
+            </p>
+
+            <br>
+
+            <div class="heart">💗</div>
+
+            <h3>Made With Endless Love By Satyam</h3>
+
+            <p>For My Special Girl – Khushi Yadav 🥰</p>
+
+            <br>
+
+            <p>12 September 2026 – Our Story Begins ❤️</p>
+
+        </footer>
+
+    </div>
+
+
+    <script>
+
+        /* PASSWORD FUNCTION */
+
+        function unlock() {
+
+            let pass = document.getElementById("password").value;
+
+            if (pass === "3109") {
+
+                document.getElementById("lockScreen").style.display = "none";
+
+                document.getElementById("mainContent").style.display = "block";
+
+                startHearts();
+
+            }
+
+            else {
+
+                document.getElementById("error").innerHTML =
+                    "Wrong password! Try again, my love. ❤️";
+
+            }
+
+        }
+
+
+        /* FLOATING HEARTS */
+
+        function startHearts() {
+
+            setInterval(function () {
+
+                let heart = document.createElement("div");
+
+                heart.className = "floatingHeart";
+
+                heart.innerHTML = ["❤️", "💗", "💕", "💖", "💘", "🫂"]
+                [Math.floor(Math.random() * 6)];
+
+                heart.style.left = Math.random() * 100 + "vw";
+
+                heart.style.animationDuration =
+                    (Math.random() * 4 + 4) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(function () {
+                    heart.remove();
+                }, 8000);
+
+            }, 500);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
